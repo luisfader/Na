@@ -98,6 +98,8 @@
   .walk p{max-width:560px;margin:10px auto 0}
 
   /* carta */
+  .game{display:flex;flex-direction:column;align-items:center;padding-bottom:30px}
+  .game .listen{text-decoration:none;margin-top:0}
   .letter-wrap{display:flex;flex-direction:column;align-items:center}
   .env{width:min(380px,90vw);aspect-ratio:1.55;position:relative;cursor:pointer;margin-top:10px;transition:transform .3s,margin .7s}
   .env.open{margin-top:150px}
@@ -269,6 +271,16 @@
   <button class="listen" id="clisten">♪ <span data-es="Escuchar «Mujer intrigadora»" data-ru="Слушать «Mujer intrigadora»"></span></button>
   <div class="credit" data-es="Autor, letra y canto: Luis Fader" data-ru="Автор, слова и исполнение: Луис Фадер"></div>
 </div>
+
+<section class="game">
+  <div class="head">
+    <div class="hand" data-es="un juego solo para vos" data-ru="un juego solo para vos"></div>
+    <h2 data-es="Crucigrama secreto" data-ru="Crucigrama secreto"></h2>
+    <p data-es="Diecisiete pistas y un mensaje escondido. ¿Lo podés descifrar?" data-ru="Diecisiete pistas y un mensaje escondido. ¿Lo podés descifrar?"></p>
+    <div class="rule"></div>
+  </div>
+  <a class="listen" href="crucigrama.html">✎ <span data-es="Jugar al crucigrama" data-ru="Jugar al crucigrama"></span></a>
+</section>
 
 <section class="letter-wrap">
   <div class="head">

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escuchar radio — Nuestro amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f7f1e7; --paper2:#efe6d6; --ink:#1e1a17; --soft:#5d534b;
+    --wine:#7b2d3b; --gold:#c48a36; --line:rgba(30,26,23,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:'Lora',Georgia,serif;line-height:1.6;
+    background-image:radial-gradient(rgba(30,26,23,.035) 1px,transparent 1px);background-size:5px 5px;min-height:100svh}
+  h1,h2{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.05}
+  .hand{font-family:'Caveat',cursive}
+  a.back{position:fixed;top:14px;left:14px;z-index:5;color:var(--soft);text-decoration:none;font-size:14px;
+    background:rgba(247,241,231,.9);border:1px solid var(--line);border-radius:30px;padding:6px 14px}
+  .lang{position:fixed;top:14px;right:14px;z-index:5;background:rgba(247,241,231,.9);border:1px solid var(--line);border-radius:30px;padding:3px}
+  .lang button{border:0;background:none;font:600 13px 'Lora',serif;letter-spacing:.06em;padding:6px 12px;border-radius:30px;cursor:pointer;color:var(--soft)}
+  .lang button.on{background:var(--ink);color:var(--paper)}
+  main{max-width:980px;margin:0 auto;padding:76px 16px 70px}
+  .head{text-align:center;margin-bottom:34px}
+  .head .hand{font-size:28px;color:var(--wine)}
+  .head h1{font-size:clamp(44px,10vw,72px)}
+  .head p{max-width:560px;margin:12px auto 0;color:var(--soft)}
+  .rule{width:90px;height:1px;background:var(--ink);opacity:.3;margin:18px auto 0;position:relative}
+  .rule::after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-55%);background:var(--paper);padding:0 8px;font-size:13px;color:var(--wine)}
+
+  /* receptor */
+  .radio{background:#1e1a17;color:var(--paper);border-radius:26px;padding:26px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center;
+    box-shadow:0 30px 60px -30px rgba(60,30,20,.6);position:relative;overflow:hidden}
+  .radio::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 0,rgba(196,138,54,.22),transparent 55%);pointer-events:none}
+  .art{width:150px;aspect-ratio:1;border-radius:50%;position:relative;
+    background:radial-gradient(circle,var(--paper) 0 7px,#7b2d3b 8px 30px,#111 31px 100%);animation:spin 5s linear infinite;animation-play-state:paused}
+  .art::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 1px,transparent 1px 4px)}
+  .playing .art{animation-play-state:running}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .onair{display:inline-flex;align-items:center;gap:8px;font:600 11px 'Lora',serif;letter-spacing:.2em;text-transform:uppercase;color:#d9a75a}
+  .onair i{width:8px;height:8px;border-radius:50%;background:#6b5a48}
+  .playing .onair i{background:#e0475b;box-shadow:0 0 10px #e0475b;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.35}}
+  .now h2{font-size:clamp(30px,6vw,44px);margin-top:6px}
+  .now .who{font-family:'Caveat',cursive;font-size:24px;color:#d9a75a}
+  .bar{height:4px;background:rgba(247,241,231,.18);border-radius:4px;margin:16px 0 6px;cursor:pointer;position:relative}
+  .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#d9a75a;border-radius:4px}
+  .times{display:flex;justify-content:space-between;font-size:12px;opacity:.6}
+  .ctrl{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .ctrl button{border:1px solid rgba(247,241,231,.25);background:none;color:var(--paper);border-radius:40px;height:44px;min-width:44px;padding:0 14px;font:15px 'Lora',serif;cursor:pointer}
+  .ctrl button.pp{background:var(--wine);border-color:var(--wine);min-width:56px;font-size:18px}
+  .ctrl button.on{background:#d9a75a;border-color:#d9a75a;color:#1e1a17}
+
+  /* discos */
+  .discs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:40px}
+  .disc{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:22px}
+  .disc header{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+  .disc header img,.disc header .cv{width:84px;height:84px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+  .disc header .cv{display:grid;place-items:center;background:linear-gradient(140deg,#7b2d3b,#c48a36);color:var(--paper);font:600 30px 'Caveat',cursive}
+  .disc h2{font-size:28px}
+  .disc header small{display:block;color:var(--soft);font-size:13px}
+  .disc ol{list-style:none}
+  .disc li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:9px 8px;border-radius:10px;cursor:pointer;border-top:1px solid var(--line)}
+  .disc li:first-child{border-top:0}
+  .disc li:hover{background:var(--paper2)}
+  .disc li .n{font-size:12px;color:var(--soft)}
+  .disc li .tt small{display:block;font-size:12px;color:var(--soft);font-style:italic}
+  .disc li .d{font-size:12px;color:var(--soft)}
+  .disc li.cur{background:var(--paper2)}
+  .disc li.cur .n{color:var(--wine);font-size:15px}
+  .disc .sub{font:600 11px 'Lora',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);margin:14px 8px 4px}
+  .btn{display:block;margin:12px auto 0;border:1px solid var(--wine);color:var(--wine);background:none;border-radius:40px;padding:8px 18px;font:14px 'Lora',serif;cursor:pointer}
+  .btn:hover{background:var(--wine);color:var(--paper)}
+  footer{text-align:center;margin-top:46px;color:var(--soft)}
+  footer .hand{font-size:28px;color:var(--wine)}
+
+  @media(max-width:760px){
+    .radio{grid-template-columns:1fr;text-align:center;padding:22px 18px}
+    .art{width:120px;margin:0 auto}
+    .ctrl{justify-content:center}
+    .discs{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← <span data-es="Volver" data-ru="Назад"></span></a>
+<div class="lang"><button data-l="es">ES</button><button data-l="ru">RU</button></div>
+
+<main>
+  <div class="head">
+    <div class="hand" data-es="nuestra radio, solo para vos" data-ru="наше радио, только для тебя"></div>
+    <h1 data-es="Escuchar radio" data-ru="Слушать радио"></h1>
+    <p data-es="Las canciones que escribí pensando en vos, y todas las canciones de Natalia de Arte. Tocá play y dejá que suene."
+       data-ru="Песни, которые я написал, думая о тебе, и все песни Natalia de Arte. Нажми play — и пусть звучит."></p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="radio" id="radio">
+    <div class="art"></div>
+    <div class="now">
+      <div class="onair"><i></i><span data-es="Radio Nuestro amor" data-ru="Радио «Наша любовь»"></span></div>
+      <h2 id="title">—</h2>
+      <div class="who" id="who"></div>
+      <div class="bar" id="bar"><i id="prog"></i></div>
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+      <div class="ctrl">
+        <button id="prev" aria-label="anterior">⏮</button>
+        <button class="pp" id="pp" aria-label="play">▶</button>
+        <button id="next" aria-label="siguiente">⏭</button>
+        <button id="shuf"><span data-es="Modo radio" data-ru="Режим радио"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="discs" id="discs"></div>
+
+  <footer>
+    <div class="hand">9.01.2022 — ∞</div>
+  </footer>
+</main>
+<audio id="au" preload="none"></audio>
+
+<script>
+const RF='https://robertfader4-pixel.github.io/radiofader-musica/audio/music/';
+const RE='https://robertfader4-pixel.github.io/radiofader-musica-es/audio/music/es/';
+const DISCS=[
+  {id:'luis',img:'img/album-natalya.jpg',es:'Нежные чувства y Наталья',ru:'Нежные чувства и Наталья',
+   sub:{es:'Composiciones de Luis Fader',ru:'Музыка Луиса Фадера'},
+   groups:[
+    {es:'Нежные чувства',ru:'Нежные чувства',tracks:[
+      {t:'Нежные чувства',a:'Luis Fader',d:172,src:RF+'ru/nezhnye-chuvstva.mp3'}]},
+    {es:'Álbum «Наталья»',ru:'Альбом «Наталья»',tracks:[
+      {t:'Natalia',a:'Luis Fader',d:195,src:RF+'programs/nostalgia-natalia.mp3'},
+      {t:'Tu esencia',a:'Luis Fader',d:183,src:RF+'programs/nostalgia-tu-esencia.mp3'},
+      {t:'Sonrisitas',a:'Luis Fader',d:165,src:RF+'programs/nostalgia-sonrisitas.mp3'},
+      {t:'Enero de 2022',a:'Luis Fader',d:132,src:RF+'programs/nostalgia-enero-de-2022.mp3'},
+      {t:'Ecos',a:'Luis Fader',d:169,src:RF+'programs/nostalgia-ecos.mp3'},
+      {t:'Lágrimas de princesa',a:'Luis Fader',d:187,src:RF+'programs/nostalgia-lagrimas-de-princesa.mp3'},
+      {t:'Прекрасная женщина',a:'Luis Fader',d:181,src:RF+'programs/nostalgia-prekrasnaya-zhenshchina.mp3'},
+      {t:'Противостояние I',a:'Luis Fader',d:148,src:RF+'programs/nostalgia-protivostoyanie-i.mp3'},
+      {t:'Противостояние II',a:'Luis Fader',d:133,src:RF+'programs/nostalgia-protivostoyanie-ii.mp3'}]}
+   ]},
+  {id:'arte',cv:'N',es:'Natalia de Arte',ru:'Natalia de Arte',
+   sub:{es:'Todas sus canciones',ru:'Все её песни'},
+   groups:[{tracks:[
+      {t:'Enamorada',a:'Natalia de Arte',d:138,src:RE+'enamorada-natalia.mp3'},
+      {t:'Tu silencio',a:'Natalia de Arte',d:179,src:RE+'tu-silencio.mp3'},
+      {t:'Líneas finas',a:'Natalia de Arte',d:147,src:RE+'lineas-finas.mp3'},
+      {t:'Cuando no estás',a:'Natalia de Arte',d:208,src:RE+'cuando-no-estas.mp3'},
+      {t:'Aire',a:'Natalia de Arte',d:114,src:RE+'aire.mp3'},
+      {t:'Somos las nubes',a:'Natalia de Arte',d:180,src:RE+'somos-las-nubes.mp3'},
+      {t:'Pensando en vos (Remix I)',a:'Natalia de Arte',d:102,src:RE+'pensando-en-vos-remix-i.mp3'},
+      {t:'Tiernos sentimientos',a:'Luis Fader y Natalia de Arte',d:217,src:RE+'tiernos-sentimientos.mp3'}]}]}
+];
+
+/* lista plana en orden */
+const ALL=[];
+DISCS.forEach(D=>D.groups.forEach(g=>g.tracks.forEach(t=>{t.disc=D.id;t.i=ALL.length;ALL.push(t)})));
+
+const $=id=>document.getElementById(id);
+const au=$('au'),radio=$('radio'),ppb=$('pp');
+let L='es',cur=-1,shuffle=false,order=ALL.map((_,i)=>i),pos=0;
+const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function render(){
+  $('discs').innerHTML=DISCS.map(D=>`<article class="disc">
+    <header>${D.img?`<img src="${D.img}" alt="">`:`<div class="cv">${D.cv}</div>`}
+      <div><h2>${D[L]}</h2><small>${D.sub[L]}</small></div></header>
+    ${D.groups.map(g=>`${g.es?`<div class="sub">${g[L]}</div>`:''}<ol>${g.tracks.map(t=>
+      `<li data-i="${t.i}" class="${t.i===cur?'cur':''}"><span class="n">${t.i===cur?'♪':''}</span>
+        <span class="tt">${t.t}${t.a!=='Luis Fader'&&t.a!=='Natalia de Arte'?`<small>${t.a}</small>`:''}</span><span class="d">${fmt(t.d)}</span></li>`).join('')}</ol>`).join('')}
+    <button class="btn" data-play="${D.id}">▶ ${L==='es'?'Escuchar todo':'Слушать всё'}</button>
+  </article>`).join('');
+  document.querySelectorAll('.disc ol').forEach(ol=>[...ol.children].forEach((li,k)=>{if(!li.classList.contains('cur'))li.querySelector('.n').textContent=k+1}));
+}
+
+function setL(l){
+  L=l;document.documentElement.lang=l;
+  document.querySelectorAll('[data-es]').forEach(e=>e.textContent=e.dataset[l]);
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+  try{localStorage.setItem('na-lang',l)}catch(e){}
+  render();
+}
+
+function load(i,go=true){
+  cur=i;const t=ALL[i];au.src=t.src;
+  $('title').textContent=t.t;$('who').textContent=t.a;$('dur').textContent=fmt(t.d);$('cur').textContent='0:00';$('prog').style.width='0';
+  render();if(go){const p=au.play();if(p)p.catch(()=>{})}
+}
+function step(k){pos=(pos+k+order.length)%order.length;load(order[pos])}
+function setOrder(){
+  order=ALL.map((_,i)=>i);
+  if(shuffle)for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  pos=Math.max(0,order.indexOf(cur));
+}
+
+au.onplay=()=>{radio.classList.add('playing');ppb.textContent='❚❚'};
+au.onpause=()=>{radio.classList.remove('playing');ppb.textContent='▶'};
+au.onended=()=>step(1);
+au.ontimeupdate=()=>{if(au.duration){$('prog').style.width=(au.currentTime/au.duration*100)+'%';$('cur').textContent=fmt(au.currentTime);$('dur').textContent=fmt(au.duration)}};
+$('bar').onclick=e=>{if(!au.duration)return;const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration};
+ppb.onclick=()=>{if(cur<0){step(0);return}au.paused?au.play().catch(()=>{}):au.pause()};
+$('next').onclick=()=>step(1);
+$('prev').onclick=()=>{if(au.currentTime>4){au.currentTime=0;return}step(-1)};
+$('shuf').onclick=e=>{shuffle=!shuffle;e.currentTarget.classList.toggle('on',shuffle);setOrder();if(shuffle&&au.paused){pos=0;load(order[0])}};
+$('discs').onclick=e=>{
+  const li=e.target.closest('li[data-i]');if(li){const i=+li.dataset.i;pos=order.indexOf(i);load(i);return}
+  const b=e.target.closest('[data-play]');if(b){const i=ALL.findIndex(t=>t.disc===b.dataset.play);shuffle=false;$('shuf').classList.remove('on');setOrder();pos=i;load(i)}
+};
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+
+let start='es';
+const q=new URLSearchParams(location.search).get('l');
+try{start=q||localStorage.getItem('na-lang')||'es'}catch(e){start=q||'es'}
+setL(start==='ru'?'ru':'es');
+const t0=ALL[0];$('title').textContent=t0.t;$('who').textContent=t0.a;$('dur').textContent=fmt(t0.d);
+</script>
+</body>
+</html>
